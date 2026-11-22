@@ -101,7 +101,15 @@ export const Dashboard = () => {
             {filterProducts.map((product) => (
               <article className={styles.homeProductCard} key={product._id}>
                 <div className={styles.productImageWrapper}>
-                  <img src={product.image_link} alt={product.name} />
+                  <img
+                    src={product.image_link}
+                    alt={product.name}
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src =
+                        "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/940751/oWivwugKRK-940751_1.jpg";
+                    }}
+                  />
 
                   {product.badge && (
                     <span className={styles.productBadge}>{product.badge}</span>
