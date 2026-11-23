@@ -7,21 +7,23 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../../store/cartStore";
 import Loader from "../Loader/Loader";
-import { input } from "zod";
 
 export const Dashboard = () => {
   useFetchDashboardProducts();
   const navigate = useNavigate();
   const [added, setAdded] = useState([]);
-  const [inputData, setInputData] = useState("");
-  const [category, setCategory] = useState("All");
-  const [order, setOrder] = useState("default");
 
   const {
     dashboardProducts = [],
     loading,
     wishlist,
     setWishlist,
+    inputData,
+    setInputData,
+    category,
+    setCategory,
+    order,
+    setOrder,
   } = useContext(DashboardContext);
 
   const myCart = useCartStore((state) => state.cart);

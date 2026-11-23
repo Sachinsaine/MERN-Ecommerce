@@ -5,6 +5,9 @@ export const DashboardProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
   const [dashboardProducts, setDashboardProducts] = useState([]);
   const [wishlist, setWishlist] = useState([]);
+  const [inputData, setInputData] = useState("");
+  const [category, setCategory] = useState("All");
+  const [order, setOrder] = useState("default");
 
   return (
     <DashboardContext.Provider
@@ -15,6 +18,12 @@ export const DashboardProvider = ({ children }) => {
         setLoading,
         wishlist,
         setWishlist,
+        inputData,
+        setInputData,
+        category,
+        setCategory,
+        order,
+        setOrder,
       }}
     >
       {children}
