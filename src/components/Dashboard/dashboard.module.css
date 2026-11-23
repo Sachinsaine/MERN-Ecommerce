@@ -53,7 +53,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 20px;
+  gap: 30px;
   max-width: 1200px;
   margin: 0 auto 28px;
 }
@@ -69,7 +69,11 @@
   font-weight: 600;
   line-height: 1.25;
 }
-
+.filterToolbar {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
 .productCount {
   padding-bottom: 5px;
   color: #81797a;
@@ -257,11 +261,35 @@
 
 .searchCont {
   position: relative;
+  width: 240px;
+}
+.searchCont input {
+  width: 100%;
+  padding: 12px 40px 12px 15px;
+  border: 1px solid #e5dadd;
+  background: #fff;
+  font-size: 13px;
+  outline: none;
+}
+
+.searchCont input:focus {
+  border-color: var(--pink);
 }
 .search {
   position: absolute;
-  left: 158px;
-  top: 15px;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 17px;
+}
+.filterGroup {
+  display: flex;
+  gap: 10px;
+}
+
+.filterDropdown:hover,
+.filterDropdown:focus {
+  border-color: var(--pink);
 }
 
 @media (max-width: 1100px) {

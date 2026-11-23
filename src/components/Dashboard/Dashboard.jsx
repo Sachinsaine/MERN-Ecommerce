@@ -7,12 +7,14 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../../store/cartStore";
 import Loader from "../Loader/Loader";
+import { input } from "zod";
 
 export const Dashboard = () => {
   useFetchDashboardProducts();
   const navigate = useNavigate();
   const [added, setAdded] = useState([]);
   const [inputData, setInputData] = useState("");
+  const [category, setCategory] = useState("All");
 
   const {
     dashboardProducts = [],
@@ -71,24 +73,47 @@ export const Dashboard = () => {
 
       <section className={styles.productsSection}>
         <div className={styles.sectionHeading}>
-          <div>
+          <div className={styles.sectionTitle}>
             <p className={styles.eyebrow}>CURATED FOR YOU</p>
             <h2>Explore Products</h2>
           </div>
 
-          {/* <span className={styles.productCount}>
-            {dashboardProducts.length} products
-          </span> */}
-          <span className={styles.searchCont}>
-            <span className={styles.search}>
-              <FiSearch />
-            </span>
-            <input
-              type="text"
-              placeholder="Search Products..."
-              onChange={(e) => setInputData(e.target.value)}
-            />
-          </span>
+          <div className={styles.filterToolbar}>
+            <div className={styles.searchCont}>
+              <input
+                type="text"
+                placeholder="Search Products..."
+                value={inputData}
+                onChange={(e) => setInputData(e.target.value)}
+              />
+              <FiSearch className={styles.search} />
+            </div>
+
+            <div className={styles.filterGroup}>
+              <select
+                value={category}
+                className={styles.filterDropdown}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                <option value="All">All</option>
+                {[
+                  ...new Set(
+                    dashboardProducts.map((product) => product.category),
+                  ),
+                ].map((cate) => (
+                  <option value={cate} key={cate}>
+                    {cate}
+                  </option>
+                ))}
+              </select>
+
+              <select className={styles.filterDropdown}>
+                <option value="">Sort by Price</option>
+                <option value="highToLow">Price: Higher to Lower</option>
+                <option value="lowToHigh">Price: Lower to Higher</option>
+              </select>
+            </div>
+          </div>
         </div>
 
         {dashboardProducts.length === 0 ? (
