@@ -24,6 +24,8 @@ export const Dashboard = () => {
     setCategory,
     order,
     setOrder,
+    currentPage,
+    setCurrentPage,
   } = useContext(DashboardContext);
 
   const myCart = useCartStore((state) => state.cart);
@@ -72,7 +74,17 @@ export const Dashboard = () => {
     if (order === "highToLow") {
       return b.price - a.price;
     }
+    return 0;
   });
+
+  const productsPerPage = 8;
+
+  const lastIndex = currentPage * productsPerPage;
+  const firstIndex = lastIndex - productsPerPage;
+
+  const currentProductsPerPage = filterByOrder.slice(firstIndex, lastIndex);
+
+  const totalPages = Math.ceil(filterByOrder.length / productsPerPage);
 
   return (
     <main className={styles.dashboardPage}>
@@ -99,7 +111,9 @@ export const Dashboard = () => {
                 type="text"
                 placeholder="Search Products..."
                 value={inputData}
-                onChange={(e) => setInputData(e.target.value)}
+                onChange={(e) => {
+                  (setInputData(e.target.value), setCurrentPage(1));
+                }}
               />
               <FiSearch className={styles.search} />
             </div>
@@ -108,7 +122,9 @@ export const Dashboard = () => {
               <select
                 value={category}
                 className={styles.filterDropdown}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) => {
+                  (setCategory(e.target.value), setCurrentPage(1));
+                }}
               >
                 <option value="All">All</option>
                 {[
@@ -124,7 +140,9 @@ export const Dashboard = () => {
 
               <select
                 className={styles.filterDropdown}
-                onChange={(e) => setOrder(e.target.value)}
+                onChange={(e) => {
+                  (setOrder(e.target.value), setCurrentPage(1));
+                }}
               >
                 <option value="default">Sort by Price</option>
                 <option value="highToLow">Higher to Lower</option>
@@ -134,92 +152,115 @@ export const Dashboard = () => {
           </div>
         </div>
 
-        {filterByOrder.length === 0 ? (
+        {currentProductsPerPage.length === 0 ? (
           <div className={styles.emptyState}>
             <h3>No products available</h3>
             <p>Products will appear here when they are available.</p>
           </div>
         ) : (
-          <div className={styles.productsGrid}>
-            {filterByOrder.map((product) => (
-              <article className={styles.homeProductCard} key={product._id}>
-                <div className={styles.productImageWrapper}>
-                  <img
-                    src={product.image_link}
-                    alt={product.name}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src =
-                        "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/940751/oWivwugKRK-940751_1.jpg";
-                    }}
-                  />
+          <div>
+            <div className={styles.productsGrid}>
+              {currentProductsPerPage.map((product) => (
+                <article className={styles.homeProductCard} key={product._id}>
+                  <div className={styles.productImageWrapper}>
+                    <img
+                      src={product.image_link}
+                      alt={product.name}
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src =
+                          "https://cdn.tirabeauty.com/v2/billowing-snowflake-434234/tira-p/wrkr/products/pictures/item/free/resize-w:1080/940751/oWivwugKRK-940751_1.jpg";
+                      }}
+                    />
 
-                  {product.badge && (
-                    <span className={styles.productBadge}>{product.badge}</span>
-                  )}
-
-                  <button
-                    type="button"
-                    className={`${styles.productWishlist} ${
-                      wishlist.some((item) => item._id === product._id)
-                        ? styles.active
-                        : ""
-                    }`}
-                    onClick={() => handleWishlist(product)}
-                  >
-                    <FiHeart />
-                  </button>
-                </div>
-
-                <div className={styles.homeProductInfo}>
-                  <p className={styles.homeProductCategory}>
-                    {product.category}
-                  </p>
-
-                  <h3 onClick={() => handleSelectedProduct(product)}>
-                    {product.name}
-                  </h3>
-                  <p className={styles.brand}>{product.brand}</p>
-
-                  <div className={styles.productRating}>
-                    <span>
-                      <FiStar />
-                    </span>{" "}
-                    {product.rating ?? "3.2"}
-                  </div>
-
-                  <div className={styles.homeProductPrice}>
-                    <strong>₹{product.price}</strong>
-
-                    <del>₹{product.oldPrice}</del>
-
-                    <span className={styles.discountLabel}>
-                      {Math.round(
-                        ((product.oldPrice - product.price) /
-                          product.oldPrice) *
-                          100,
-                      )}
-                      % OFF
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    className={styles.addToCartBtn}
-                    onClick={() => addToCart(product)}
-                    disabled={added.includes(product._id)}
-                  >
-                    {myCart.some((item) => item._id === product._id) ? (
-                      "Added"
-                    ) : (
-                      <>
-                        <FiShoppingCart /> Add To Cart
-                      </>
+                    {product.badge && (
+                      <span className={styles.productBadge}>
+                        {product.badge}
+                      </span>
                     )}
-                  </button>
-                </div>
-              </article>
-            ))}
+
+                    <button
+                      type="button"
+                      className={`${styles.productWishlist} ${
+                        wishlist.some((item) => item._id === product._id)
+                          ? styles.active
+                          : ""
+                      }`}
+                      onClick={() => handleWishlist(product)}
+                    >
+                      <FiHeart />
+                    </button>
+                  </div>
+
+                  <div className={styles.homeProductInfo}>
+                    <p className={styles.homeProductCategory}>
+                      {product.category}
+                    </p>
+
+                    <h3 onClick={() => handleSelectedProduct(product)}>
+                      {product.name}
+                    </h3>
+                    <p className={styles.brand}>{product.brand}</p>
+
+                    <div className={styles.productRating}>
+                      <span>
+                        <FiStar />
+                      </span>{" "}
+                      {product.rating ?? "3.2"}
+                    </div>
+
+                    <div className={styles.homeProductPrice}>
+                      <strong>₹{product.price}</strong>
+
+                      <del>₹{product.oldPrice}</del>
+
+                      <span className={styles.discountLabel}>
+                        {Math.round(
+                          ((product.oldPrice - product.price) /
+                            product.oldPrice) *
+                            100,
+                        )}
+                        % OFF
+                      </span>
+                    </div>
+
+                    <button
+                      type="button"
+                      className={styles.addToCartBtn}
+                      onClick={() => addToCart(product)}
+                      disabled={added.includes(product._id)}
+                    >
+                      {myCart.some((item) => item._id === product._id) ? (
+                        "Added"
+                      ) : (
+                        <>
+                          <FiShoppingCart /> Add To Cart
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className={styles.pagination}>
+              <button
+                disabled={currentPage === 1}
+                onClick={() => setCurrentPage((prev) => prev - 1)}
+              >
+                Previous
+              </button>
+
+              <span>
+                {currentPage} of {totalPages}
+              </span>
+
+              <button
+                disabled={currentPage === totalPages}
+                onClick={() => setCurrentPage((prev) => prev + 1)}
+              >
+                Next
+              </button>
+            </div>
           </div>
         )}
       </section>

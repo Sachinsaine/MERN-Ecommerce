@@ -293,6 +293,42 @@
   border-color: var(--pink);
 }
 
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.pagination button {
+  padding: 10px 20px;
+  border: 1px solid #e5dadd;
+  background: #fff;
+  color: #181515;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.pagination button:hover:not(:disabled) {
+  background: #d81b60;
+  border-color: #d81b60;
+  color: #fff;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  color: #777071;
+  font-size: 13px;
+  font-weight: 500;
+}
+
 @media (max-width: 1100px) {
   .productsGrid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

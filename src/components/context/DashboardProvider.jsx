@@ -8,6 +8,7 @@ export const DashboardProvider = ({ children }) => {
   const [inputData, setInputData] = useState("");
   const [category, setCategory] = useState("All");
   const [order, setOrder] = useState("default");
+  const [currentPage, setCurrentPage] = useState(1);
 
   return (
     <DashboardContext.Provider
@@ -24,6 +25,8 @@ export const DashboardProvider = ({ children }) => {
         setCategory,
         order,
         setOrder,
+        currentPage,
+        setCurrentPage,
       }}
     >
       {children}
