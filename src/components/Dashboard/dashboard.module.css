@@ -47,6 +47,7 @@
   max-width: none;
   padding: 80px max(5%, calc((100% - 1200px) / 2));
   background: #faf8f8;
+  min-height: 100vh;
 }
 
 .sectionHeading {

@@ -15,6 +15,7 @@ export const Dashboard = () => {
   const [added, setAdded] = useState([]);
   const [inputData, setInputData] = useState("");
   const [category, setCategory] = useState("All");
+  const [order, setOrder] = useState("default");
 
   const {
     dashboardProducts = [],
@@ -56,7 +57,19 @@ export const Dashboard = () => {
     const filterByName = item.name
       .toLocaleLowerCase()
       .includes(inputData.toLocaleLowerCase());
-    return filterByCategory || filterByName;
+
+    const filterByDropdown = category === "All" || item.category === category;
+
+    return (filterByCategory || filterByName) && filterByDropdown;
+  });
+
+  const filterByOrder = [...filterProducts].sort((a, b) => {
+    if (order === "lowToHigh") {
+      return a.price - b.price;
+    }
+    if (order === "highToLow") {
+      return b.price - a.price;
+    }
   });
 
   return (
@@ -107,23 +120,26 @@ export const Dashboard = () => {
                 ))}
               </select>
 
-              <select className={styles.filterDropdown}>
-                <option value="">Sort by Price</option>
-                <option value="highToLow">Price: Higher to Lower</option>
-                <option value="lowToHigh">Price: Lower to Higher</option>
+              <select
+                className={styles.filterDropdown}
+                onChange={(e) => setOrder(e.target.value)}
+              >
+                <option value="default">Sort by Price</option>
+                <option value="highToLow">Higher to Lower</option>
+                <option value="lowToHigh">Lower to Higher</option>
               </select>
             </div>
           </div>
         </div>
 
-        {dashboardProducts.length === 0 ? (
+        {filterByOrder.length === 0 ? (
           <div className={styles.emptyState}>
             <h3>No products available</h3>
             <p>Products will appear here when they are available.</p>
           </div>
         ) : (
           <div className={styles.productsGrid}>
-            {filterProducts.map((product) => (
+            {filterByOrder.map((product) => (
               <article className={styles.homeProductCard} key={product._id}>
                 <div className={styles.productImageWrapper}>
                   <img
