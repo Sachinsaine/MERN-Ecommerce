@@ -2,6 +2,8 @@
 const bcrypt = require("bcryptjs");
 const User = require("../models/user");
 const jwt = require("jsonwebtoken");
+const transporter = require("../utils/sendEmail");
+const crypto = require("crypto");
 
 const signUp = async (req, res) => {
   try {
@@ -159,4 +161,62 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = { signUp, signIn, Logout, getMe };
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res.status(400).json({
+        message: "Email is required",
+      });
+    }
+
+    console.log("1. Request received");
+
+    const user = await User.findOne({
+      email: email.trim().toLowerCase(),
+    });
+
+    console.log("2. User found:", !!user);
+
+    const resetToken = crypto.randomBytes(32).toString("hex");
+    console.log("3. Token generated");
+
+    const hashedToken = crypto
+      .createHash("sha256")
+      .update(resetToken)
+      .digest("hex");
+
+    console.log("4. Token hashed");
+
+    user.resetPasswordToken = hashedToken;
+    user.resetPasswordExpires = Date.now() + 15 * 60 * 1000;
+
+    await user.save();
+    console.log("5. User saved");
+
+    const resetLink = `${process.env.CLIENT_URL}/reset-password/${resetToken}`;
+    console.log("6. Reset link created");
+
+    await transporter.sendMail({
+      from: process.env.EMAIL_USER,
+      to: user.email,
+      subject: "STYLEORA - Password Reset",
+      html: `<a href="${resetLink}">Reset Password</a>`,
+    });
+
+    console.log("7. Email sent");
+
+    return res.status(200).json({
+      message: "If an account exists, you will receive a password reset email.",
+    });
+  } catch (error) {
+    console.error("Forgot Password Error:", error);
+
+    return res.status(500).json({
+      message: "Something went wrong",
+    });
+  }
+};
+
+module.exports = { signUp, signIn, Logout, getMe, forgotPassword };

@@ -20,6 +20,7 @@ import { Services } from "./components/ServicesPage/Services";
 import { Blog } from "./components/BlogPage/Blog";
 import { ProtectedRoutes } from "./components/ProtectedRoutes";
 import { AuthContextProvider } from "./components/context/AuthContextProvider";
+import { ForgotPassword } from "./components/ForgotPassword/ForgotPassword";
 
 function App() {
   return (
@@ -32,8 +33,8 @@ function App() {
             <Routes>
               <Route path="/" element={<Homepage />} />
               <Route path="/sign-in" element={<SignIn />} />
-              <Route path="/sign-up" element={<SignUp />} />
-
+              <Route path="/sign-up" element={<SignUp />} />\
+              <Route path="/forgot-password" element={<ForgotPassword />} />
               <Route element={<ProtectedRoutes />}>
                 <Route path="/home" element={<Dashboard />} />
                 <Route path="/mycart" element={<MyCart />} />
