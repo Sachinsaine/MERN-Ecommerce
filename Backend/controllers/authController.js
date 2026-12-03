@@ -159,4 +159,4 @@ const getMe = async (req, res) => {
   }
 };
 
-module.exports = { signUp, signIn, Logout, getMe, forgotPassword };
+module.exports = { signUp, signIn, Logout, getMe };

@@ -5,7 +5,6 @@ const {
   signIn,
   Logout,
   getMe,
-  forgotPassword,
 } = require("../controllers/authController");
 const router = express.Router();
 const authMiddleware = require("../middleware/authMiddleware");
@@ -39,7 +38,6 @@ router.post("/signup", signUp);
 router.post("/signin", signIn);
 router.post("/logout", Logout);
 router.get("/me", authMiddleware, getMe);
-router.post("/forgot-password", forgotPassword);
 
 // Dashboard products
 router.post("/addProduct", authMiddleware, addProducts);

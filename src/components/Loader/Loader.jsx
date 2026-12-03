@@ -1,12 +1,4 @@
 import styles from "./loader.module.css";
-
-/**
- * <Loader />                      inline spinner
- * <Loader size="sm" />            small (for buttons)
- * <Loader size="lg" text="Loading products" />
- * <Loader fullscreen />           page overlay
- * <Loader block />                centered in a section
- */
 export default function Loader({
   size = "md",
   text,

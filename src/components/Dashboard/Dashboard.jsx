@@ -7,6 +7,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../../store/cartStore";
 import Loader from "../Loader/Loader";
+import ProductSkeleton from "../ProductSkeleton/ProductSkeleton";
 
 export const Dashboard = () => {
   useFetchDashboardProducts();
@@ -32,7 +33,17 @@ export const Dashboard = () => {
   const addToCart = useCartStore((state) => state.addToCart);
 
   if (loading) {
-    return <Loader />;
+    return (
+      <main className={styles.dashboardPage}>
+        <section className={styles.productsSection}>
+          <div className={styles.productsGrid}>
+            {Array.from({ length: 8 }).map((_, index) => (
+              <ProductSkeleton key={index} />
+            ))}
+          </div>
+        </section>
+      </main>
+    );
   }
 
   const handleSelectedProduct = (item) => {
