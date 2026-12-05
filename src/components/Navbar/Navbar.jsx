@@ -1,5 +1,5 @@
 import { useContext, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import { FiHeart, FiShoppingCart, FiMenu, FiX } from "react-icons/fi";
 
 import styles from "./navbar.module.css";
@@ -49,6 +49,29 @@ export const Navbar = () => {
     }
   };
 
+  const navLinks = [
+    {
+      name: "Home",
+      to: "/",
+    },
+    {
+      name: "Services",
+      to: "/services",
+    },
+    {
+      name: "Blog",
+      to: "/blog",
+    },
+    {
+      name: "About",
+      to: "/about",
+    },
+    {
+      name: "Contact",
+      to: "/contact",
+    },
+  ];
+
   return (
     <header className={styles.header}>
       <nav className={styles.navbar}>
@@ -70,25 +93,18 @@ export const Navbar = () => {
             menuOpen ? styles.navLinksOpen : ""
           }`}
         >
-          <Link to="/home" onClick={closeMenu}>
-            Home
-          </Link>
-
-          <Link to="/services" onClick={closeMenu}>
-            Services
-          </Link>
-
-          <Link to="/blog" onClick={closeMenu}>
-            Blog
-          </Link>
-
-          <Link to="/about" onClick={closeMenu}>
-            About
-          </Link>
-
-          <Link to="/contact" onClick={closeMenu}>
-            Contact
-          </Link>
+          {navLinks.map((nav) => {
+            return (
+              <NavLink
+                key={nav}
+                to={nav.to}
+                end={nav.to === "/"}
+                className={({ isActive }) => (isActive ? styles.active : "")}
+              >
+                {nav.name}
+              </NavLink>
+            );
+          })}
         </div>
 
         <div className={styles.navActions}>

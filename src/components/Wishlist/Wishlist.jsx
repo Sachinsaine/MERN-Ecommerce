@@ -3,6 +3,7 @@ import styles from "./wishlist.module.css";
 import { FiHeart, FiStar, FiTrash2 } from "react-icons/fi";
 import { DashboardContext } from "../context/DashboardContext";
 import { WishlistDialog } from "./WishlistDialog";
+import { Link } from "react-router-dom";
 
 export const Wishlist = () => {
   const { wishlist, setWishlist } = useContext(DashboardContext);
@@ -45,6 +46,9 @@ export const Wishlist = () => {
           <FiHeart className={styles.emptyIcon} />
           <h2>Your wishlist is empty</h2>
           <p>Save your favorite products and find them here later.</p>
+          <Link to="/home" type="button" className={styles.addToCartBtn}>
+            SHOP NOW
+          </Link>
         </div>
       ) : (
         <div className={styles.wishlistGrid}>

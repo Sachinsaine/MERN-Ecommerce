@@ -135,6 +135,12 @@
   color: #fff;
 }
 
+.active {
+  color: #e8004d !important;
+  font-weight: 700;
+  border-bottom: 2px solid #e8004d;
+}
+
 .menuToggle {
   display: none;
   background: transparent;

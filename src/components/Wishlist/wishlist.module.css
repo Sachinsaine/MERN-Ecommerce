@@ -220,6 +220,7 @@
 .emptyWishlist p {
   color: var(--gray-dark);
   font-size: 13px;
+  margin-bottom: 10px;
 }
 
 .homeProductCard {
@@ -254,6 +255,30 @@
   color: var(--pink);
 }
 
+.addToCartBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 127px;
+  min-height: 40px;
+  padding: 10px 8px;
+  border-radius: 2px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.addToCartBtn {
+  color: #fff;
+  background: #f0004f;
+  border: 1px solid #f0004f;
+}
+
+.addToCartBtn:hover {
+  background: #d90047;
+  color: #fff;
+}
 /* Responsive */
 
 @media (max-width: 700px) {
