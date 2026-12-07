@@ -35,6 +35,7 @@ function App() {
               <Route path="/sign-in" element={<SignIn />} />
               <Route path="/sign-up" element={<SignUp />} />\
               <Route path="/forgot-password" element={<ForgotPassword />} />
+              
               <Route element={<ProtectedRoutes />}>
                 <Route path="/home" element={<Dashboard />} />
                 <Route path="/mycart" element={<MyCart />} />

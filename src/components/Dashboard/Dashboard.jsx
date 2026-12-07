@@ -6,7 +6,6 @@ import { DashboardContext } from "../context/DashboardContext";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { useCartStore } from "../../store/cartStore";
-import Loader from "../Loader/Loader";
 import ProductSkeleton from "../ProductSkeleton/ProductSkeleton";
 
 export const Dashboard = () => {

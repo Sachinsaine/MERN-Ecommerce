@@ -52,7 +52,7 @@ export const Navbar = () => {
   const navLinks = [
     {
       name: "Home",
-      to: "/",
+      to: "/home",
     },
     {
       name: "Services",
