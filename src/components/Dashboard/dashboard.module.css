@@ -369,9 +369,10 @@
   }
 
   .sectionHeading {
-    align-items: flex-end;
     gap: 10px;
     margin-bottom: 20px;
+    flex-direction: column;
+    align-items: start;
   }
 
   .sectionHeading h2 {
