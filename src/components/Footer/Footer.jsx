@@ -115,8 +115,8 @@ export const Footer = () => {
         <p>© {new Date().getFullYear()} STYLEORA. All rights reserved.</p>
 
         <div className={styles.legalLinks}>
-          <Link to="/">Privacy Policy</Link>
-          <Link to="/">Terms & Conditions</Link>
+          <Link to="/privacypolicy">Privacy Policy</Link>
+          <Link to="/term&conditions">Terms & Conditions</Link>
         </div>
 
         <p className={styles.madeWith}>
