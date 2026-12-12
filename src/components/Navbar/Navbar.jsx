@@ -81,59 +81,80 @@ export const Navbar = () => {
 
         <button
           className={styles.menuToggle}
-          onClick={() => setMenuOpen(!menuOpen)}
+          onClick={() => setMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={menuOpen}
         >
           {menuOpen ? <FiX /> : <FiMenu />}
         </button>
 
+        {/* Single dropdown container */}
         <div
-          className={`${styles.navLinks} ${
-            menuOpen ? styles.navLinksOpen : ""
+          className={`${styles.mobileMenu} ${
+            menuOpen ? styles.mobileMenuOpen : ""
           }`}
         >
-          {navLinks.map((nav) => {
-            return (
+          <div className={styles.navLinks}>
+            {navLinks.map((nav) => (
               <NavLink
-                key={nav}
+                key={nav.to}
                 to={nav.to}
-                end={nav.to === "/"}
+                onClick={closeMenu}
                 className={({ isActive }) => (isActive ? styles.active : "")}
               >
                 {nav.name}
               </NavLink>
-            );
-          })}
-        </div>
-
-        <div className={styles.navActions}>
-          <Link
-            to="/wishlist"
-            className={styles.iconButton}
-            aria-label="Wishlist"
-          >
-            <FiHeart />
-          </Link>
-
-          <Link to="/mycart" className={styles.iconButton}>
-            <FiShoppingCart />
-
-            <span className={styles.cartBadge}>
-              {totalProducts > 99 ? "99+" : totalProducts}
-            </span>
-          </Link>
-
-          {!authLoading &&
-            (user ? (
-              <button className={styles.logoutButton} onClick={handleLogout}>
-                Logout
-              </button>
-            ) : (
-              <Link to="/sign-in" className={styles.loginButton}>
-                Sign In
-              </Link>
             ))}
+          </div>
+
+          <div className={styles.navActions}>
+            <div className={styles.shoppingActions}>
+              <Link
+                to="/wishlist"
+                className={styles.iconButton}
+                onClick={closeMenu}
+                aria-label="Wishlist"
+              >
+                <FiHeart />
+                <span>Wishlist</span>
+              </Link>
+
+              <Link
+                to="/mycart"
+                className={styles.iconButton}
+                onClick={closeMenu}
+                aria-label="Cart"
+              >
+                <FiShoppingCart />
+                <span>Cart</span>
+
+                <span className={styles.cartBadge}>
+                  {totalProducts > 99 ? "99+" : totalProducts}
+                </span>
+              </Link>
+            </div>
+
+            {!authLoading &&
+              (user ? (
+                <button
+                  className={styles.logoutButton}
+                  onClick={async () => {
+                    await handleLogout();
+                    closeMenu();
+                  }}
+                >
+                  Logout
+                </button>
+              ) : (
+                <Link
+                  to="/sign-in"
+                  className={styles.loginButton}
+                  onClick={closeMenu}
+                >
+                  Sign In
+                </Link>
+              ))}
+          </div>
         </div>
       </nav>
     </header>

@@ -18,37 +18,28 @@
   gap: 30px;
 }
 
+/* Logo */
+
 .logo {
   display: flex;
   align-items: center;
-  gap: 10px;
-  color: #0a0a0a;
   text-decoration: none;
-  font-size: 23px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
   white-space: nowrap;
-}
-
-.logoIcon {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  background: #e8004d;
-  color: #ffffff;
-  border-radius: 50%;
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: 25px;
-}
-
-.logoAccent {
-  color: #e8004d;
 }
 
 .logo img {
   width: 186px;
 }
+
+/* Single menu wrapper */
+
+.mobileMenu {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* Navigation links */
 
 .navLinks {
   display: flex;
@@ -67,10 +58,24 @@
   color: #e8004d;
 }
 
+.active {
+  color: #e8004d !important;
+  font-weight: 700;
+  border-bottom: 2px solid #e8004d;
+}
+
+/* Actions */
+
 .navActions {
   display: flex;
   align-items: center;
   gap: 17px;
+}
+
+.shoppingActions {
+  display: flex;
+  align-items: center;
+  gap: 25px;
 }
 
 .iconButton {
@@ -78,12 +83,14 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 8px;
   padding: 4px;
   color: #0a0a0a;
   background: transparent;
   border: none;
   text-decoration: none;
   cursor: pointer;
+  font-size: 14px;
 }
 
 .iconButton svg {
@@ -100,59 +107,7 @@
   color: #e8004d;
 }
 
-.loginButton {
-  padding: 12px 21px;
-  border-radius: 3px;
-  background: #e8004d;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.2s ease;
-  white-space: nowrap;
-}
-
-.loginButton:hover {
-  background: #c90042;
-  color: #fff;
-}
-
-.logoutButton {
-  padding: 12px 21px;
-  border-radius: 3px;
-  background: #e8004d;
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.2s ease;
-  white-space: nowrap;
-  border: none;
-}
-
-.logoutButton:hover {
-  background: #c90042;
-  color: #fff;
-}
-
-.active {
-  color: #e8004d !important;
-  font-weight: 700;
-  border-bottom: 2px solid #e8004d;
-}
-
-.menuToggle {
-  display: none;
-  background: transparent;
-  border: none;
-  color: #0a0a0a;
-  font-size: 27px;
-  cursor: pointer;
-}
-.menuToggle svg {
-  width: 27px;
-  height: 27px;
-}
+/* Cart badge */
 
 .cartBadge {
   position: absolute;
@@ -174,10 +129,59 @@
   box-sizing: border-box;
 }
 
+/* Login and logout */
+
+.loginButton,
+.logoutButton {
+  padding: 12px 21px;
+  border-radius: 3px;
+  background: #e8004d;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: background 0.2s ease;
+  white-space: nowrap;
+}
+
+.loginButton:hover,
+.logoutButton:hover {
+  background: #c90042;
+  color: #ffffff;
+}
+
+.logoutButton {
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* Hamburger */
+
+.menuToggle {
+  display: none;
+  background: transparent;
+  border: none;
+  color: #0a0a0a;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.menuToggle svg {
+  width: 27px;
+  height: 27px;
+}
+
+/* Tablet */
+
 @media (max-width: 1050px) {
   .navbar {
     gap: 18px;
     padding: 0 3%;
+  }
+
+  .mobileMenu {
+    gap: 15px;
   }
 
   .navLinks {
@@ -188,17 +192,27 @@
     gap: 11px;
   }
 
-  .logo {
-    font-size: 20px;
+  .shoppingActions {
+    gap: 15px;
+  }
+
+  .logo img {
+    width: 160px;
   }
 }
+
+/* Mobile */
 
 @media (max-width: 780px) {
   .navbar {
     min-height: 72px;
-    flex-wrap: wrap;
-    gap: 12px;
     padding: 12px 5%;
+    position: relative;
+    gap: 12px;
+  }
+
+  .logo img {
+    width: 150px;
   }
 
   .menuToggle {
@@ -206,44 +220,100 @@
     margin-left: auto;
   }
 
-  .navLinks {
+  /* One dropdown card */
+
+  .mobileMenu {
     display: none;
-    order: 3;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
+    padding: 8px 5% 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
-    padding: 8px 0;
+    z-index: 1001;
   }
 
-  .navLinksOpen {
+  .mobileMenuOpen {
     display: flex;
   }
 
+  /* Links */
+
+  .navLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+  }
+
   .navLinks a {
-    padding: 14px 5px;
+    padding: 17px 5px;
     border-top: 1px solid #f0f0f0;
   }
+
+  /* Wishlist and cart */
 
   .navActions {
-    order: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 22px;
     width: 100%;
-    justify-content: center;
-    padding: 10px 0 4px;
+    padding: 22px 0 0;
+    margin-top: 0;
     border-top: 1px solid #f0f0f0;
   }
 
-  .navLinksOpen + .navActions {
-    order: 4;
+  .shoppingActions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    width: 100%;
+  }
+
+  .iconButton {
+    gap: 8px;
+    font-size: 14px;
+  }
+
+  .iconButton svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  /* Login and logout */
+
+  .loginButton,
+  .logoutButton {
+    display: block;
+    width: 100%;
+    max-width: 220px;
+    padding: 13px 20px;
+    text-align: center;
+    box-sizing: border-box;
   }
 }
 
+/* Small mobile */
+
 @media (max-width: 380px) {
-  .navActions {
-    gap: 18px;
+  .logo img {
+    width: 130px;
   }
 
-  .loginButton {
-    padding: 10px 15px;
+  .shoppingActions {
+    gap: 30px;
+  }
+
+  .loginButton,
+  .logoutButton {
+    max-width: 200px;
   }
 }
