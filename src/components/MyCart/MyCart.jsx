@@ -15,6 +15,7 @@ export const MyCart = () => {
   const increaseQuantity = useCartStore((state) => state.incrementQuantity);
   const decreaseQuantity = useCartStore((state) => state.decrementQuantity);
   const removeProduct = useCartStore((state) => state.removeFromCart);
+  const clearCart = useCartStore((state) => state.clearCart);
 
   const loadRazorpayScript = () => {
     return new Promise((resolve) => {
@@ -115,6 +116,7 @@ export const MyCart = () => {
             }
 
             toast.success("Payment successful!");
+            clearCart();
             console.log("Verified Order:", verifyData.order);
           } catch (error) {
             console.error("Verification Error:", error);

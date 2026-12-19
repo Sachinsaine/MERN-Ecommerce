@@ -74,7 +74,7 @@ const verifyOrder = async (req, res) => {
     // 4. Find order in MongoDB
     const findOrder = await Order.findOne({
       razorpayOrderId: razorpay_order_id,
-      user: req.user._id,
+      user: req.user.id,
     });
 
     if (!findOrder) {
