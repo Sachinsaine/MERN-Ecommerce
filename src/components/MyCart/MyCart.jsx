@@ -5,6 +5,7 @@ import { MdOutlineArrowRightAlt } from "react-icons/md";
 import { Link } from "react-router-dom";
 import { MyCartDialog } from "./MyCartDialog";
 import { useCartStore } from "../../store/cartStore";
+import toast from "react-hot-toast";
 
 export const MyCart = () => {
   const [open, setOpen] = useState(false);
@@ -14,6 +15,19 @@ export const MyCart = () => {
   const increaseQuantity = useCartStore((state) => state.incrementQuantity);
   const decreaseQuantity = useCartStore((state) => state.decrementQuantity);
   const removeProduct = useCartStore((state) => state.removeFromCart);
+
+  const loadRazorpayScript = () => {
+    return new Promise((resolve) => {
+      const script = document.createElement("script");
+
+      script.src = "https://checkout.razorpay.com/v1/checkout.js";
+
+      script.onload = () => resolve(true);
+      script.onerror = () => resolve(false);
+
+      document.body.appendChild(script);
+    });
+  };
 
   const totalAddedProducts = cartProducts.reduce(
     (total, item) => total + item.quantity,
@@ -41,6 +55,82 @@ export const MyCart = () => {
     removeProduct(selectedProduct);
     setOpen(false);
     setSelectedProduct(null);
+  };
+
+  const handlePayment = async () => {
+    try {
+      // 1. Load Razorpay Checkout
+      const isLoaded = await loadRazorpayScript();
+
+      if (!isLoaded) {
+        toast.error("Razorpay SDK failed to load");
+        return;
+      }
+
+      // 2. Create order in backend
+      const response = await fetch(
+        `${import.meta.env.VITE_API_URL}/api/auth/create-order`,
+        {
+          method: "POST",
+          credentials: "include",
+        },
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message);
+      }
+
+      const razorpayOrder = data.razorpayOrder;
+
+      // 3. Configure Razorpay Checkout
+      const options = {
+        key: import.meta.env.VITE_RAZORPAY_KEY_ID,
+        amount: razorpayOrder.amount,
+        currency: razorpayOrder.currency,
+        name: "STYLEORA Shopping App",
+        description: "Test Payment",
+        order_id: razorpayOrder.id,
+
+        // 4. Verify payment after successful checkout
+        handler: async (paymentResponse) => {
+          try {
+            const verifyResponse = await fetch(
+              `${import.meta.env.VITE_API_URL}/api/auth/verify-payment`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                },
+                credentials: "include",
+                body: JSON.stringify(paymentResponse),
+              },
+            );
+
+            const verifyData = await verifyResponse.json();
+
+            if (!verifyResponse.ok) {
+              throw new Error(verifyData.message);
+            }
+
+            toast.success("Payment successful!");
+            console.log("Verified Order:", verifyData.order);
+          } catch (error) {
+            console.error("Verification Error:", error);
+            toast.error(error.message || "Payment verification failed");
+          }
+        },
+      };
+
+      // 5. Open Razorpay Checkout
+      const razorpayInstance = new window.Razorpay(options);
+
+      razorpayInstance.open();
+    } catch (error) {
+      console.error("Payment Error:", error);
+      alert(error.message || "Something went wrong");
+    }
   };
 
   return (
@@ -160,7 +250,11 @@ export const MyCart = () => {
             <strong>{`₹${totalAmount}.00`}</strong>
           </div>
 
-          <button type="button" className={styles.checkoutButton}>
+          <button
+            type="button"
+            className={styles.checkoutButton}
+            onClick={handlePayment}
+          >
             <span>Proceed to Checkout</span>{" "}
             <MdOutlineArrowRightAlt size={26} />
           </button>

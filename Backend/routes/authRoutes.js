@@ -44,7 +44,10 @@ router.post("/addProduct", authMiddleware, addProducts);
 router.get("/getProducts", authMiddleware, getProducts);
 router.delete("/product/:id", authMiddleware, deleteProduct);
 
-const { createOrder } = require("../controllers/paymentController");
+const {
+  createOrder,
+  verifyOrder,
+} = require("../controllers/paymentController");
 router.post("/create-order", authMiddleware, createOrder);
-
+router.post("/verify-payment", authMiddleware, verifyOrder);
 module.exports = router;
