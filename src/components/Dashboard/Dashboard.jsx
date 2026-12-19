@@ -220,9 +220,9 @@ export const Dashboard = () => {
                     </div>
 
                     <div className={styles.homeProductPrice}>
-                      <strong>₹{product.price}</strong>
+                      <strong>₹{product.price}.00</strong>
 
-                      <del>₹{product.oldPrice}</del>
+                      {/* <del>₹{product.oldPrice}</del>
 
                       <span className={styles.discountLabel}>
                         {Math.round(
@@ -231,7 +231,7 @@ export const Dashboard = () => {
                             100,
                         )}
                         % OFF
-                      </span>
+                      </span> */}
                     </div>
 
                     <button

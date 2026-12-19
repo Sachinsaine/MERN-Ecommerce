@@ -42,8 +42,8 @@ export const MyCart = () => {
     );
   }, [cartProducts]);
 
-  const discount = 300;
-  const deliveryCharge = 49;
+  const discount = cartProducts.length > 0 ? 300 : 0;
+  const deliveryCharge = cartProducts.length > 0 ? 49 : 0;
 
   const totalAmount = subTotal - discount + deliveryCharge;
 
@@ -165,7 +165,10 @@ export const MyCart = () => {
                     <p className={styles.brand}>{product.brand}</p>
 
                     <div className={styles.homeProductPrice}>
-                      <strong>{`₹ ${product.price}.00`}</strong>
+                      <strong>
+                        ₹{" "}
+                        {(Number(product.price) * product.quantity).toFixed(2)}
+                      </strong>
                     </div>
 
                     <div className={styles.quantityWrapper}>
